@@ -1,0 +1,46 @@
+[project]
+name = "contract-review"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Earn Aramsanti" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "adeu>=3.0.1",
+    "deepagents>=0.7.9",
+    "fastapi>=0.121.0",
+    "langchain-adeu>=3.0.1",
+    "langchain-google-genai>=4.3.5",
+    "pydantic>=2",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.20",
+    "typer>=0.27.1",
+    "uvicorn[standard]>=0.38.0",
+]
+
+[project.scripts]
+contract-review = "contract_review.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.13.0",
+    "pytest>=9.1.1",
+    "ruff>=0.16.4",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

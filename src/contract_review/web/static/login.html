@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Clerk AI Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='10' y='2' width='4' height='20' fill='%23ff7a6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="clerk-page">
+
+<!-- The page shell from clerk-design/background.html: moving light, grain, paper
+     card. Every decorative layer is aria-hidden and ignores the pointer. -->
+<div class="clerk-bg clerk-bg-drift" aria-hidden="true">
+  <div class="clerk-bg clerk-bg-orbit">
+    <div class="clerk-bg-light"></div>
+    <div class="clerk-bg-shadow"></div>
+  </div>
+</div>
+<svg class="clerk-grain clerk-grain--overlay" aria-hidden="true">
+  <filter id="clerk-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
+      <feFuncG type="linear" slope="1.8" intercept="-0.4"/>
+      <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#clerk-grain)"/>
+</svg>
+<svg class="clerk-grain clerk-grain--fine" aria-hidden="true">
+  <filter id="clerk-grain-fine" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#clerk-grain-fine)"/>
+</svg>
+
+<header class="clerk-header">
+  <!-- Not a link here: "/" only sends a signed-out visitor straight back. -->
+  <span class="wordmark" aria-label="Clerk AI Lab">
+    <span class="wordmark-bar" aria-hidden="true"></span>
+    <span class="wordmark-text"><span class="wordmark-clerk">Clerk</span><ins>AI Lab</ins></span>
+  </span>
+</header>
+
+<main id="main" class="clerk-card">
+  <svg class="clerk-paper" aria-hidden="true">
+    <filter id="paper-fine" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="paper-fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="4" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-fiber)" opacity="0.07"/>
+    <rect width="100%" height="100%" filter="url(#paper-fine)" opacity="0.1"/>
+  </svg>
+
+  <!-- Sign in. Replaces the browser's own password prompt, which cannot be
+       styled. The server fills in where to return to and unhides the error on a failed try;
+       the page works with scripts off. -->
+  <section class="view">
+    <div class="topline">
+      <span class="eyebrow">Contract review</span>
+    </div>
+
+    <div class="intro intro-xl">
+      <h1 class="title-xl">Sign in</h1>
+      <p class="lede">Enter the username and password you were given to use this demo.</p>
+    </div>
+
+    <form class="signin" method="post" action="/login">
+      <input type="hidden" name="next" id="next" value="__NEXT__">
+      <div class="field">
+        <label class="eyebrow" for="username">Username</label>
+        <input class="input" type="text" id="username" name="username"
+               autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+               required autofocus aria-describedby="signin-error">
+      </div>
+      <div class="field">
+        <label class="eyebrow" for="password">Password</label>
+        <input class="input" type="password" id="password" name="password"
+               autocomplete="current-password" required
+               aria-describedby="signin-error">
+      </div>
+      <p id="signin-error" class="problem" role="alert" hidden>That username or password didn&rsquo;t work. Check them and try again.</p>
+      <p id="signin-locked" class="problem" role="alert" hidden>Too many wrong passwords from this connection. Wait up to 15 minutes, then try again.</p>
+      <div class="actions">
+        <button type="submit" class="btn-primary">
+          Sign in
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <span class="hint">You stay signed in on this device for 7 days.</span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+  // A link to a running review carries its job in the #fragment, which never
+  // reaches the server. Carry it through sign-in so the review reopens after.
+  if (window.location.hash) {
+    const next = document.getElementById("next");
+    if (!next.value.includes("#")) next.value += window.location.hash;
+  }
+  // DESIGN.md: pause the moving light when nobody can see it.
+  document.addEventListener("visibilitychange", () => {
+    document.documentElement.classList.toggle("is-tab-hidden", document.hidden);
+  });
+</script>
+</body>
+</html>

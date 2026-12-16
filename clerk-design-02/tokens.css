@@ -1,0 +1,57 @@
+/* Clerk AI Lab — design tokens
+   Import once at the app root. Fonts: load Geist + Geist Mono (+ IBM Plex Sans Thai for Thai text):
+   https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap
+*/
+:root {
+  /* Ink & paper */
+  --clerk-ink: #0a0a0a;            /* page background, primary buttons, rules, body text on white */
+  --clerk-paper: #f4f3ef;          /* the card / workspace / drawer — warm off-white, never pure white */
+  --clerk-text-2: #3a3f45;         /* secondary text on white */
+  --clerk-text-3: #4f555c;         /* muted text, tags, sizes */
+  --clerk-line-muted: #6f747a;     /* outline buttons, empty radio/step circles, disabled text */
+  --clerk-chip: #e4e3de;           /* current-step pill, disabled button fill */
+  --clerk-hover-row: #e9e8e3;      /* row hover, selected finding, drop-zone fill */
+  --clerk-rule-soft: #dcdad4;      /* light dividers inside lists and the drawer */
+  --clerk-scrim: rgba(10,10,10,0.45); /* behind the drawer */
+  --clerk-btn-hover: #2e2e2e;      /* primary button hover */
+  --clerk-on-dark: #e5e4e2;        /* text on the dark page background */
+
+  /* The one accent: coral */
+  --clerk-coral: #ff7a6b;          /* fills only: wordmark, CRITICAL tag. Done/selected checks are INK, not coral */
+  --clerk-coral-deep: #c13b2a;     /* error text only — the one red text in the product. 4.8:1 on paper (#c9402f was 4.4:1 and failed AA) */
+
+  /* Severity ramp (bg / fg) */
+  --clerk-sev-critical-bg: #ff7a6b; --clerk-sev-critical-fg: #0a0a0a;
+  --clerk-sev-high-bg: #ffc9c1;     --clerk-sev-high-fg: #6e2218;
+  --clerk-sev-medium-bg: #fbe7e3;   --clerk-sev-medium-fg: #6e2218;
+  --clerk-sev-low-bg: #e6e5e0;      --clerk-sev-low-fg: #3a3f45;
+
+  /* Type */
+  --clerk-font-sans: "Geist", "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --clerk-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Shape & depth */
+  --clerk-radius-card: 16px;
+  --clerk-radius-btn: 6px;
+  --clerk-radius-tag: 4px;
+  --clerk-radius-pill: 999px;
+  --clerk-shadow-card: 0 24px 64px rgba(10,10,10,0.28), 0 4px 12px rgba(10,10,10,0.12);
+
+  /* Layout — laptop (primary, >= 1024px) */
+  --clerk-header-h: 64px;
+  --clerk-page-pad-x: 48px;        /* header + workspace side margin */
+  --clerk-workspace-gap-bottom: 40px;
+  --clerk-sidebar-w: 280px;
+  --clerk-main-pad: 40px 48px 36px;
+  --clerk-drawer-w: 440px;
+  --clerk-findings-list-w: 360px;
+  /* Layout — narrow (< 1024px) */
+  --clerk-header-h-narrow: 72px;
+  --clerk-card-w: 760px;
+  --clerk-card-pad: 56px 64px 64px;
+  --clerk-card-gap: 40px;
+  /* Controls */
+  --clerk-control-h: 44px;         /* primary buttons */
+  --clerk-control-h-sm: 40px;      /* secondary buttons in rows */
+  --clerk-control-h-xs: 36px;      /* Previous / Next, drawer close */
+}

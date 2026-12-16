@@ -1,0 +1,58 @@
+<!-- Clerk AI Lab — page shell markup. Styles: tokens.css + background.css.
+     Filter ids must be unique per page if you render more than one shell at once. -->
+<div class="clerk-page">
+  <div class="clerk-bg clerk-bg-drift" aria-hidden="true">
+    <div class="clerk-bg clerk-bg-orbit">
+      <div class="clerk-bg-light"></div>
+      <div class="clerk-bg-shadow"></div>
+    </div>
+  </div>
+
+  <svg class="clerk-grain clerk-grain--overlay" aria-hidden="true">
+    <filter id="clerk-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncG type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
+      </feComponentTransfer>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#clerk-grain)"/>
+  </svg>
+  <svg class="clerk-grain clerk-grain--fine" aria-hidden="true">
+    <filter id="clerk-grain-fine" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#clerk-grain-fine)"/>
+  </svg>
+
+  <header style="height: var(--clerk-header-h); padding: 0 var(--clerk-header-pad-x); display: flex; align-items: center;">
+    <!-- Wordmark: coral bar + "Clerk" + "AI Lab" as a tracked insertion -->
+    <a href="/" aria-label="Clerk AI Lab" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-family: var(--clerk-font-sans);">
+      <span aria-hidden="true" style="width: 2px; height: 26px; background: var(--clerk-coral);"></span>
+      <span style="display: flex; align-items: baseline; gap: 7px; font-size: 18px; line-height: 1; letter-spacing: -0.01em;">
+        <span style="font-weight: 600;">Clerk</span>
+        <ins style="font-weight: 400; color: var(--clerk-coral); text-decoration: underline 2px var(--clerk-coral); text-underline-offset: 5px;">AI Lab</ins>
+      </span>
+    </a>
+  </header>
+
+  <main class="clerk-card">
+    <svg class="clerk-paper" aria-hidden="true">
+      <filter id="paper-fine" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <filter id="paper-fiber" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="4" seed="7" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#paper-fiber)" opacity="0.07"/>
+      <rect width="100%" height="100%" filter="url(#paper-fine)" opacity="0.1"/>
+    </svg>
+    <!-- screen content -->
+  </main>
+</div>

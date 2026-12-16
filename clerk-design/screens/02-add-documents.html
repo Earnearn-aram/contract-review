@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Add the documents · Clerk AI Lab design reference</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;600&amp;display=swap">
+<style>
+body{margin:0;background:#e5e4e2;color:#0a0a0a;font-family:"Geist","IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#0a0a0a}a:hover{color:#4f555c}
+.serif{font-family:"Geist","IBM Plex Sans Thai",system-ui,sans-serif}
+.mono{font-family:"Geist","IBM Plex Sans Thai",system-ui,sans-serif}
+.code{font-family:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace}
+a,button{transition:background-color 120ms,border-color 120ms,color 120ms}
+.btn-primary:hover{background-color:#2e2e2e !important}
+.btn-secondary:hover{border-color:#0a0a0a !important}
+.btn-primary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='0.2'/%3E%3C/svg%3E") !important;background-size:160px 160px !important}
+.btn-secondary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='0.07'/%3E%3C/svg%3E") !important;background-size:160px 160px !important}
+:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px;border-radius:4px}
+.orbit{animation:clerk-orbit 75s linear infinite;transform-origin:980px 740px;will-change:transform}
+@keyframes clerk-orbit{to{transform:rotate(360deg)}}
+.drift{animation:clerk-drift 117.5s ease-in-out infinite alternate;will-change:transform}
+@keyframes clerk-drift{0%{transform:translate(0,0) scale(1)}20%{transform:translate(-150px,70px) scale(1.07)}45%{transform:translate(-60px,-100px) scale(0.95)}70%{transform:translate(-230px,-30px) scale(1.05)}100%{transform:translate(50px,90px) scale(0.98)}}
+.drift-b{animation:clerk-drift-b 57.5s ease-in-out infinite alternate;will-change:transform}
+@keyframes clerk-drift-b{0%{transform:translate(0,0)}35%{transform:translate(70px,-50px)}65%{transform:translate(-40px,60px)}100%{transform:translate(90px,40px)}}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 1280px; position: relative; overflow: hidden; background: #0a0a0a">
+<div class="drift" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none">
+<div class="orbit" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 140px; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(circle at 72% 16%, #f4f4f2 0%, #d8d8d6 30%, #b09f9b 54%, #8c5a50 78%, #663a33 100%); filter: blur(130px); pointer-events: none"></div>
+<div class="drift-b" aria-hidden="true" style="position: absolute; left: 620px; top: 260px; width: 1160px; height: 1160px; border-radius: 50%; background: radial-gradient(circle at 50% 55%, #0f1317 0%, #0c0f12 30%, #0a0a0a 48%, rgba(10,10,10,0.75) 70%, rgba(10,10,10,0.3) 88%, rgba(10,10,10,0) 100%); filter: blur(130px); pointer-events: none"></div>
+</div>
+</div>
+<svg aria-hidden="true" width="1280" height="1280" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.5; mix-blend-mode: overlay"><filter id="grain-upload" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"></feColorMatrix><feComponentTransfer><feFuncR type="linear" slope="1.8" intercept="-0.4"></feFuncR><feFuncG type="linear" slope="1.8" intercept="-0.4"></feFuncG><feFuncB type="linear" slope="1.8" intercept="-0.4"></feFuncB></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#grain-upload)"></rect></svg>
+<svg aria-hidden="true" width="1280" height="1280" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.08"><filter id="grain-upload-fine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grain-upload-fine)"></rect></svg>
+<header style="position: relative; z-index: 1; height: 72px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; background: transparent; color: #e5e4e2">
+<a href="01-choose-contract-type.html" class="serif" aria-label="Clerk AI Lab" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff">
+<span aria-hidden="true" style="width: 2px; height: 26px; background: #ff7a6b"></span>
+<span style="display: flex; align-items: baseline; gap: 7px; font-size: 18px; line-height: 1; letter-spacing: -0.01em">
+<span style="font-weight: 600; color: #ffffff">Clerk</span>
+<ins style="font-weight: 400; color: #ff7a6b; text-decoration: underline; text-decoration-color: #ff7a6b; text-decoration-thickness: 2px; text-underline-offset: 5px">AI Lab</ins>
+</span>
+</a></header>
+<main style="position: relative; z-index: 1; width: 760px; margin: 40px auto 0; box-sizing: border-box; padding: 56px 64px 64px; border-radius: 16px; box-shadow: 0 24px 64px rgba(10,10,10,0.28), 0 4px 12px rgba(10,10,10,0.12); display: flex; flex-direction: column; gap: 40px; background-color: #ffffff">
+<svg aria-hidden="true" width="760" height="1100" style="position: absolute; left: 0; top: 0; z-index: -1; width: 100%; height: 100%; border-radius: 16px; pointer-events: none; mix-blend-mode: multiply"><filter id="paper-fine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><filter id="paper-fiber" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="4" seed="7" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#paper-fiber)" opacity="0.07"></rect><rect width="100%" height="100%" filter="url(#paper-fine)" opacity="0.1"></rect></svg>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<nav aria-label="Progress" style="display: flex; align-items: center; gap: 10px">
+<span style="display: flex; align-items: center; gap: 8px; color: #3a3f45; font-size: 13px; line-height: 1.4">
+<span style="width: 20px; height: 20px; border-radius: 999px; background: #ff7a6b; color: #0a0a0a; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Contract type</span>
+<span style="width: 28px; height: 1px; background: #0a0a0a"></span>
+<span aria-current="step" style="display: flex; align-items: center; padding: 5px 14px; border-radius: 999px; background: #e8e8e6; color: #0a0a0a; font-size: 13px; font-weight: 600; line-height: 1.4">Documents</span>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="mono" style="font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.06em; color: #4f555c">CONSULTANCY AGREEMENT (GENERAL)</span>
+<a href="01-choose-contract-type.html" style="display: inline-flex; align-items: center; height: 44px; font-size: 13px; font-weight: 600">Change</a>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px">
+
+<h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; font-family: Geist">Upload the documents</h1>
+
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #0a0a0a">
+<section aria-label="Contract to review" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: center; padding: 28px 0 32px; border-bottom: 1px solid #0a0a0a">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div class="mono" style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: 0.05em; color: #0a0a0a">
+<span>CONTRACT TO REVIEW</span>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #4f555c">REQUIRED</span>
+</div>
+<p style="margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.55; color: #4f555c">The agreement you want redlined, as a Word .docx file.</p>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 6px">
+<span style="width: 16px; height: 16px; border-radius: 999px; background: #ff7a6b; color: #0a0a0a; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span class="code" style="font-size: 13px; line-height: 1.4; font-weight: 500; color: #c9402f">Consulting_Agreement_Acme_v3.docx</span>
+<span style="font-size: 12px; line-height: 1.6; color: #4f555c">214 KB</span>
+</div>
+</div>
+<button type="button" class="btn-secondary" style="height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #6f747a; background: transparent; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Replace</button>
+</section>
+<section aria-label="Standard template" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: center; padding: 28px 0 32px; border-bottom: 1px solid #0a0a0a">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div class="mono" style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: 0.05em; color: #0a0a0a">
+<span>STANDARD TEMPLATE</span>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #4f555c">OPTIONAL</span>
+</div>
+<p style="margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.55; color: #4f555c">Your own form of this contract. Without a template, findings about departures from a standard form are skipped.</p>
+</div>
+<button type="button" class="btn-secondary" style="height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #6f747a; background: transparent; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Browse</button>
+</section>
+<section aria-label="Deal notes" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: center; padding: 28px 0 32px; border-bottom: 1px solid #0a0a0a">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div class="mono" style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.4; font-weight: 600; letter-spacing: 0.05em; color: #0a0a0a">
+<span>DEAL NOTES</span>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: #4f555c">OPTIONAL</span>
+</div>
+<p style="margin: 0; max-width: 52ch; font-size: 14px; line-height: 1.55; color: #4f555c">Positions specific to this deal. Stacks on top of the playbook.</p>
+</div>
+<button type="button" class="btn-secondary" style="height: 44px; padding: 0 16px; border-radius: 6px; border: 1px solid #6f747a; background: transparent; color: #0a0a0a; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Browse</button>
+</section>
+</div>
+<div role="note" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border-radius: 10px; border: 1px solid #dcc9ab; color: #0a0a0a; background-color: transparent; border-style: none; font-style: italic">
+<strong style="font-size: 14px; line-height: 1.4; font-weight: 600">Demo only — please don’t upload confidential documents.</strong>
+<span style="font-size: 13px; line-height: 1.55">[WHAT HAPPENS TO UPLOADED FILES — where they’re processed and when they’re deleted]</span>
+</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<a href="03-review-in-progress.html" class="btn-primary" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 6px; background: #0a0a0a; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Start review</a>
+<span style="font-size: 13px; line-height: 1.55; color: #3a3f45">Usually 2–4 minutes.</span>
+</div>
+</main>
+</div>
+</body>
+</html>

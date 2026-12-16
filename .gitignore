@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.python-version
+
+# uv
+uv.lock.bak
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# Local run artifacts (redlined outputs, scratch inputs)
+/output/
+/tmp/
+*_redlined.docx
+*_processed.docx
+
+# data

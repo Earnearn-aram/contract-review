@@ -1,0 +1,63 @@
+# First deploy:
+#   fly apps create <your-app-name>     # then put that name in `app` below
+#   fly secrets set GEMINI_API_KEY=... WEB_USERNAME=... WEB_PASSWORD=...
+#   fly deploy
+#
+# `fly apps create` rather than `fly launch`: launch regenerates this file and
+# would strip the comments below, which are the only record of why the config is
+# shaped this way. Secrets before the first deploy, because the lifespan calls
+# get_settings() and a machine with no GEMINI_API_KEY exits at boot.
+#
+# The name must match the app registered with Fly, or `fly deploy` targets
+# nothing.
+#
+# ONE MACHINE ONLY. `fly deploy` creates two by default for high availability,
+# which is correct for a stateless app and wrong for this one: the job registry
+# is an in-process dict, so a second machine answers status polls for reviews it
+# has never heard of and the page shows "This review is no longer available" at
+# random. This is the same rule as the Dockerfile's `--workers 1`, one level up,
+# where that flag cannot reach. Machine count is `fly scale` state and cannot be
+# set in this file - hence `--ha=false` on every deploy, and
+# `fly scale count 1` to repair an app that already has two.
+# Placeholder: replace with the app you created. Kept out of the public repo
+# so it does not advertise the address of a running deployment.
+app = "your-app-name"
+primary_region = "sin"
+
+[build]
+
+[http_service]
+internal_port = 8080
+force_https = true
+auto_start_machines = true
+# The machine stays up. It used to sleep when idle, which cost almost nothing
+# but bought two problems: the first request after a sleep paid a cold start of
+# tens of seconds, and because the status poll was the only thing keeping the
+# machine awake, closing the tab mid-review killed the review.
+#
+# Always-on fixes both. A review now survives a closed tab - it keeps running on
+# the worker thread, and reopening the job URL rejoins it while the job is still
+# in the registry (15 minutes after it finishes). Roughly $5-6/month for this
+# size, against near-zero when sleeping.
+#
+# Revert by setting "stop" and 0 if idle cost ever matters more than a cold
+# start. Both halves move together: "off" with min_machines_running = 0 would
+# let Fly stop the last machine anyway.
+auto_stop_machines = "off"
+min_machines_running = 1
+processes = ["app"]
+
+# No [[http_service.checks]] on purpose. A review is minutes of CPU-bound work
+# in `apply_findings` on a shared-cpu machine; a health check that times out
+# there would restart the box mid-review and lose the job it was checking on.
+# Fly still restarts the machine if the process actually dies.
+
+[[vm]]
+size = "shared-cpu-1x"
+# 512 MB is not enough: langchain, deepagents and a .docx held in memory push
+# past it and the machine OOMs partway through a review.
+memory = "1gb"
+cpu_kind = "shared"
+cpus = 1
+
+swap_size_mb = 512

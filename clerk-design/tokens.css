@@ -1,0 +1,45 @@
+/* Clerk AI Lab — design tokens
+   Import once at the app root. Fonts: load Geist + Geist Mono (+ IBM Plex Sans Thai for Thai text):
+   https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap
+*/
+:root {
+  /* Ink & paper */
+  --clerk-ink: #0a0a0a;            /* page background, primary buttons, rules, body text on white */
+  --clerk-paper: #ffffff;          /* the card */
+  --clerk-text-2: #3a3f45;         /* secondary text on white */
+  --clerk-text-3: #4f555c;         /* muted text, tags, sizes */
+  --clerk-line-muted: #6f747a;     /* outline buttons, empty radio/step circles, disabled text */
+  --clerk-chip: #e8e8e6;           /* current-step pill, disabled button fill */
+  --clerk-hover-row: #f4f4f3;      /* row hover, drop-zone fill */
+  --clerk-btn-hover: #2e2e2e;      /* primary button hover */
+  --clerk-on-dark: #e5e4e2;        /* text on the dark page background */
+
+  /* The one accent: coral */
+  --clerk-coral: #ff7a6b;          /* fills only: done checks, selected radio, wordmark, CRITICAL */
+  --clerk-coral-deep: #c9402f;     /* coral TEXT on white: uploaded file names, timers, errors */
+
+  /* Severity ramp (bg / fg) */
+  --clerk-sev-critical-bg: #ff7a6b; --clerk-sev-critical-fg: #0a0a0a;
+  --clerk-sev-high-bg: #ffc9c1;     --clerk-sev-high-fg: #6e2218;
+  --clerk-sev-medium-bg: #fbe7e3;   --clerk-sev-medium-fg: #6e2218;
+  --clerk-sev-low-bg: #efeeec;      --clerk-sev-low-fg: #3a3f45;
+
+  /* Type */
+  --clerk-font-sans: "Geist", "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --clerk-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Shape & depth */
+  --clerk-radius-card: 16px;
+  --clerk-radius-btn: 6px;
+  --clerk-radius-tag: 4px;
+  --clerk-radius-pill: 999px;
+  --clerk-shadow-card: 0 24px 64px rgba(10,10,10,0.28), 0 4px 12px rgba(10,10,10,0.12);
+
+  /* Layout */
+  --clerk-header-h: 72px;
+  --clerk-header-pad-x: 40px;
+  --clerk-card-w: 760px;
+  --clerk-card-pad: 56px 64px 64px;
+  --clerk-card-gap: 40px;
+  --clerk-control-h: 44px;
+}

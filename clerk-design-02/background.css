@@ -1,0 +1,95 @@
+/* Clerk AI Lab — page background, grain, paper card, button texture.
+   Pair with background.html (the markup) and tokens.css. */
+
+.clerk-page { position: relative; min-height: 100vh; overflow: hidden; background: var(--clerk-ink, #0a0a0a); }
+/* Laptop: the light's orbit point sits lower-right of a 1440x900 viewport. Narrow: 980px 740px. */
+.clerk-page > header, .clerk-page > main { position: relative; z-index: 1; }
+
+/* --- Moving light: three nested motions with unrelated durations, so it never visibly repeats --- */
+.clerk-bg { position: absolute; inset: 0; pointer-events: none; }
+.clerk-bg-drift  { animation: clerk-drift 117.5s ease-in-out infinite alternate; will-change: transform; }
+.clerk-bg-orbit  { animation: clerk-orbit 75s linear infinite; transform-origin: 1120px 660px; will-change: transform; }
+.clerk-bg-light, .clerk-bg-shadow { position: absolute; border-radius: 50%; }
+.clerk-bg-light {
+  left: 520px; top: 60px; width: 1200px; height: 1200px;
+  background: radial-gradient(circle at 72% 16%, #f4f4f2 0%, #d8d8d6 30%, #b09f9b 54%, #8c5a50 78%, #663a33 100%);
+  filter: blur(130px);
+}
+.clerk-bg-shadow {
+  left: 760px; top: 180px; width: 1160px; height: 1160px;
+  background: radial-gradient(circle at 50% 55%, #0f1317 0%, #0c0f12 30%, #0a0a0a 48%, rgba(10,10,10,0.75) 70%, rgba(10,10,10,0.3) 88%, rgba(10,10,10,0) 100%);
+  filter: blur(130px);
+  animation: clerk-drift-b 57.5s ease-in-out infinite alternate; will-change: transform;
+}
+@keyframes clerk-orbit { to { transform: rotate(360deg); } }
+@keyframes clerk-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  20%  { transform: translate(-150px,70px) scale(1.07); }
+  45%  { transform: translate(-60px,-100px) scale(0.95); }
+  70%  { transform: translate(-230px,-30px) scale(1.05); }
+  100% { transform: translate(50px,90px) scale(0.98); }
+}
+@keyframes clerk-drift-b {
+  0%   { transform: translate(0,0); }
+  35%  { transform: translate(70px,-50px); }
+  65%  { transform: translate(-40px,60px); }
+  100% { transform: translate(90px,40px); }
+}
+
+/* --- Grain: an overlay-blended layer (keeps blacks deep) + a faint normal layer (texture in the darks) --- */
+.clerk-grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.clerk-grain--overlay { opacity: 0.5; mix-blend-mode: overlay; }
+.clerk-grain--fine { opacity: 0.08; }
+
+/* --- The white card with a paper texture --- */
+.clerk-card {
+  width: var(--clerk-card-w, 760px); margin: 40px auto 0; box-sizing: border-box;
+  padding: var(--clerk-card-pad, 56px 64px 64px); border-radius: var(--clerk-radius-card, 16px);
+  background: var(--clerk-paper, #f4f3ef); box-shadow: var(--clerk-shadow-card);
+  display: flex; flex-direction: column; gap: var(--clerk-card-gap, 40px); position: relative; isolation: isolate;
+}
+.clerk-card > .clerk-paper { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; border-radius: inherit; pointer-events: none; mix-blend-mode: multiply; }
+
+/* --- Buttons (grain texture is baked in) --- */
+.btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+  border-radius: 6px; font: 600 14px/1 var(--clerk-font-sans); text-decoration: none; cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.btn-primary { background-color: #0a0a0a; color: #ffffff; border: 0; }
+.btn-primary:hover { background-color: #2e2e2e; }
+.btn-secondary { padding: 0 16px; background-color: transparent; color: #0a0a0a; border: 1px solid #6f747a; }
+.btn-secondary:hover { border-color: #0a0a0a; }
+.btn-primary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='0.2'/%3E%3C/svg%3E");background-size:160px 160px}
+.btn-secondary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29' opacity='0.07'/%3E%3C/svg%3E");background-size:160px 160px}
+
+:focus-visible { outline: 2px solid #0a0a0a; outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .clerk-bg-drift, .clerk-bg-orbit, .clerk-bg-shadow { animation: none; }
+}
+
+/* --- Laptop workspace (see DESIGN.md › Layout) --- */
+.clerk-workspace {
+  position: relative; z-index: 1; margin: 0 var(--clerk-page-pad-x, 48px);
+  height: calc(100vh - var(--clerk-header-h, 64px) - var(--clerk-workspace-gap-bottom, 40px)); min-height: 640px;
+  display: grid; grid-template-columns: var(--clerk-sidebar-w, 280px) minmax(0, 1fr);
+  border-radius: var(--clerk-radius-card, 16px); background: var(--clerk-paper, #f4f3ef);
+  box-shadow: var(--clerk-shadow-card); overflow: hidden; isolation: isolate;
+}
+.clerk-sidebar { padding: 40px 28px 32px; border-right: 1px solid var(--clerk-ink); display: flex; flex-direction: column; gap: 32px; min-height: 0; }
+.clerk-main { padding: var(--clerk-main-pad, 40px 48px 36px); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+/* Keyboard hint chip */
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 20px; box-sizing: border-box; padding: 0 5px;
+  border: 1px solid #cfcecb; border-bottom-width: 2px; border-radius: 4px; font: 500 11px/1 var(--clerk-font-mono); color: var(--clerk-text-3); background: var(--clerk-paper); }
+.kbd-dark { border-color: rgba(255,255,255,0.35); color: #fff; background: transparent; }
+
+/* Right-hand drawer ("How this ran") */
+.clerk-scrim { position: fixed; inset: 0; z-index: 50; background: var(--clerk-scrim); opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.clerk-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 51; width: var(--clerk-drawer-w, 440px); max-width: 100vw;
+  display: flex; flex-direction: column; background: var(--clerk-paper); transform: translateX(100%); box-shadow: none;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.is-open .clerk-scrim { opacity: 1; pointer-events: auto; }
+.is-open .clerk-drawer { transform: translateX(0); box-shadow: -24px 0 64px rgba(10,10,10,0.35); }
+@media (prefers-reduced-motion: reduce) { .clerk-drawer, .clerk-scrim { transition: none; } }

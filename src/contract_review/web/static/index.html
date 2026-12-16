@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract review — Clerk AI Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='10' y='2' width='4' height='20' fill='%23ff7a6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="clerk-page clerk-app">
+
+<!-- The page shell from clerk-design/background.html: moving light, grain, paper
+     card. Every decorative layer is aria-hidden and ignores the pointer. -->
+<div class="clerk-bg clerk-bg-drift" aria-hidden="true">
+  <div class="clerk-bg clerk-bg-orbit">
+    <div class="clerk-bg-light"></div>
+    <div class="clerk-bg-shadow"></div>
+  </div>
+</div>
+<svg class="clerk-grain clerk-grain--overlay" aria-hidden="true">
+  <filter id="clerk-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
+      <feFuncG type="linear" slope="1.8" intercept="-0.4"/>
+      <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#clerk-grain)"/>
+</svg>
+<svg class="clerk-grain clerk-grain--fine" aria-hidden="true">
+  <filter id="clerk-grain-fine" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#clerk-grain-fine)"/>
+</svg>
+
+
+<header class="clerk-header">
+  <a href="/" class="wordmark" aria-label="Clerk AI Lab — new review">
+    <span class="wordmark-bar" aria-hidden="true"></span>
+    <span class="wordmark-text"><span class="wordmark-clerk">Clerk</span><ins>AI Lab</ins></span>
+  </a>
+  <nav class="header-nav" aria-label="Account">
+    <!-- Shown only when the server has a password; otherwise there is nothing to sign out of. -->
+    <form id="signout" class="signout" method="post" action="/logout" hidden>
+      <button type="submit" class="header-link">Sign out</button>
+    </form>
+  </nav>
+</header>
+
+<!-- Laptop (>= 1024px): a workspace with the progress sidebar and one main pane.
+     Narrow: the sidebar goes and the workspace becomes the single paper card. -->
+<div class="workspace" id="workspace">
+  <svg class="clerk-paper" aria-hidden="true">
+    <filter id="paper-fine" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="paper-fiber" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.06" numOctaves="4" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-fiber)" opacity="0.07"/>
+    <rect width="100%" height="100%" filter="url(#paper-fine)" opacity="0.1"/>
+  </svg>
+
+  <aside class="sidebar only-laptop" aria-label="Progress">
+    <ol class="timeline" id="timeline" aria-label="Steps">
+      <li class="tl-step" id="tl-docs">
+        <span class="tl-mark" aria-hidden="true"></span>
+        <span class="tl-text"><span class="tl-label">Contract &amp; documents</span><span class="tl-sub"></span></span>
+      </li>
+      <li class="tl-step" id="tl-review">
+        <span class="tl-mark" aria-hidden="true"></span>
+        <span class="tl-text"><span class="tl-label">Review</span><span class="tl-sub"></span></span>
+      </li>
+      <li class="tl-step" id="tl-download">
+        <span class="tl-mark" aria-hidden="true"></span>
+        <span class="tl-text"><span class="tl-label">Download redline</span><span class="tl-sub"></span></span>
+      </li>
+    </ol>
+
+    <button type="button" class="btn-secondary btn-sm" id="side-again" hidden>Review another contract</button>
+
+    <div class="side-block" id="recent" hidden>
+      <span class="section-label">Recent</span>
+      <ul class="recent-list" id="recent-list"></ul>
+    </div>
+
+    <div class="side-block" id="this-review" hidden>
+      <span class="section-label is-ink">This review</span>
+      <dl class="this-review" id="this-review-list"></dl>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+
+    <!-- 1 · Start review: contract type + documents on one screen (laptop);
+         two steps below 1024px, as clerk-design-02/screens/narrow. -------- -->
+    <section id="view-start" class="view view-start" data-step="type" hidden>
+      <div class="topline only-narrow">
+        <nav class="stepper" aria-label="Progress">
+          <span class="step" id="step-type"><span class="step-mark" aria-hidden="true"></span>Contract type</span>
+          <span class="step-rule" aria-hidden="true"></span>
+          <span class="step" id="step-docs"><span class="step-mark" aria-hidden="true"></span>Documents</span>
+        </nav>
+        <div class="chosen part-docs">
+          <span class="eyebrow" id="chosen-label"></span>
+          <button type="button" id="change-type" class="btn-link">Change</button>
+        </div>
+      </div>
+
+      <div class="intro only-laptop">
+        <h1 class="title">Start review</h1>
+        <p class="lede">Pick the playbook, add the contract, then start the review.</p>
+      </div>
+      <div class="intro intro-xl only-narrow part-type">
+        <h1 class="title-xl">What are we reviewing?</h1>
+        <p class="lede">Selects the playbook</p>
+      </div>
+      <div class="intro intro-xl only-narrow part-docs">
+        <h1 class="title-xl">Upload the documents</h1>
+      </div>
+
+      <!-- Contract type: a listbox on laptop, radio rows on narrow. One state. -->
+      <div class="type-field only-laptop">
+        <div class="field-head">
+          <span class="section-label is-ink" id="type-label">Contract type</span>
+          <span class="helper">Selects the playbook</span>
+        </div>
+        <div class="select" id="type-select">
+          <button type="button" class="select-button" id="type-button" aria-haspopup="listbox"
+                  aria-expanded="false" aria-labelledby="type-label type-button">
+            <span id="type-button-text">Loading contract types…</span>
+            <svg class="select-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="select-menu" id="type-menu" role="listbox" aria-labelledby="type-label" tabindex="-1" hidden></ul>
+        </div>
+      </div>
+
+      <div class="part-type only-narrow">
+        <div id="type-list" class="rows" role="radiogroup" aria-label="Contract type"></div>
+        <div class="actions">
+          <button type="button" id="to-upload" class="btn-primary" disabled>
+            Continue <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <span class="hint">Next, add the contract as a .docx &mdash; plus your template and checklist,
+            if you have them.</span>
+        </div>
+      </div>
+
+      <div class="part-docs docs">
+        <div class="field-head field-head-split only-laptop">
+          <span class="section-label is-ink">Documents</span>
+          <span class="helper">Drop files anywhere on this page &mdash; they&rsquo;re sorted into the right row</span>
+        </div>
+        <p class="hint" id="chosen-playbook" hidden></p>
+
+        <div class="rows">
+          <section class="slot" data-field="contract" aria-labelledby="l-contract">
+            <div class="slot-body">
+              <div class="row-label"><span id="l-contract">Contract to review</span><span class="tag" data-role="tag">Required</span></div>
+              <p class="row-desc">The agreement you want redlined, as a Word .docx file.</p>
+              <div class="slot-file" data-role="file" hidden></div>
+              <div class="slot-progress" data-role="progress" hidden>
+                <div class="bar"><div class="bar-fill"></div></div>
+              </div>
+              <div class="slot-error" data-role="error" role="alert" hidden></div>
+            </div>
+            <div class="slot-actions">
+              <button type="button" class="btn-link" data-role="remove" hidden>Remove</button>
+              <button type="button" class="btn-link" data-role="cancel" hidden>Cancel</button>
+              <input class="sr-file" type="file" id="f-contract" accept=".docx">
+              <label for="f-contract" class="btn-secondary btn-sm" data-role="browse"><span data-role="browse-text">Browse</span><span class="kbd" data-role="kbd" hidden>⌘O</span></label>
+            </div>
+          </section>
+
+          <section class="slot" data-field="template" aria-labelledby="l-template">
+            <div class="slot-body">
+              <div class="row-label"><span id="l-template">Standard template</span><span class="tag" data-role="tag">Optional</span></div>
+              <p class="row-desc">Your own form of this contract. Without it, departures from your standard form aren&rsquo;t checked.</p>
+              <div class="slot-file" data-role="file" hidden></div>
+              <div class="slot-error" data-role="error" role="alert" hidden></div>
+            </div>
+            <div class="slot-actions">
+              <button type="button" class="btn-link" data-role="remove" hidden>Remove</button>
+              <input class="sr-file" type="file" id="f-template" accept=".docx">
+              <label for="f-template" class="btn-secondary btn-sm" data-role="browse"><span data-role="browse-text">Browse</span><span class="kbd" data-role="kbd" hidden>⌘O</span></label>
+            </div>
+          </section>
+
+          <!-- The `checklist` field on the API; it stacks on the playbook in
+               `_build_checklist_section`. -->
+          <section class="slot" data-field="checklist" aria-labelledby="l-checklist">
+            <div class="slot-body">
+              <div class="row-label"><span id="l-checklist">Checklist</span><span class="tag" data-role="tag">Optional</span></div>
+              <p class="row-desc" id="checklist-why">Positions specific to this deal. Stacks on top of the playbook.</p>
+              <div class="slot-file" data-role="file" hidden></div>
+              <div class="slot-error" data-role="error" role="alert" hidden></div>
+            </div>
+            <div class="slot-actions">
+              <button type="button" class="btn-link" data-role="remove" hidden>Remove</button>
+              <input class="sr-file" type="file" id="f-checklist" accept=".docx">
+              <label for="f-checklist" class="btn-secondary btn-sm" data-role="browse"><span data-role="browse-text">Browse</span><span class="kbd" data-role="kbd" hidden>⌘O</span></label>
+            </div>
+          </section>
+        </div>
+
+        <p id="upload-error" class="problem" role="alert" hidden></p>
+
+        <div class="start-foot">
+          <div class="note" role="note">
+            <strong>Demo only &mdash; please don&rsquo;t upload confidential documents.</strong>
+            <span>The text of what you upload is sent to Google&rsquo;s Gemini to be reviewed, and the
+              files are deleted from this server a few minutes after you download the result, or about
+              15 minutes after the review finishes if you don&rsquo;t. The findings are AI-generated and
+              are not legal advice. Your template and checklist are remembered in this browser only, per
+              contract type &mdash; <em>Remove</em> forgets them.</span>
+          </div>
+          <div class="start-go">
+            <span class="hint" id="start-hint">Add the contract to start.</span>
+            <button type="button" id="start" class="btn-primary" disabled>Start review <span class="kbd kbd-dark only-laptop">↵</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Review in progress ------------------------------------------------ -->
+    <section id="view-running" class="view" hidden>
+      <div class="topline only-narrow">
+        <span class="eyebrow" id="running-eyebrow">Review in progress</span>
+        <span class="ref" id="running-name"></span>
+      </div>
+
+      <div class="page-head">
+        <div class="intro">
+          <h1 class="title" id="running-title">Reviewing the contract</h1>
+          <p class="lede" id="running-lede"></p>
+        </div>
+        <div class="elapsed" id="elapsed">
+          <span class="elapsed-clock" id="elapsed-clock">0:00</span>
+          <span class="helper" id="elapsed-note">elapsed · usually 2&ndash;4 min</span>
+        </div>
+      </div>
+
+      <div class="progress" id="progress" role="progressbar" aria-label="Review progress"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <ol class="rows stages" id="stages" aria-label="Review stages"></ol>
+
+      <p class="hint" id="keep-open">You can switch tabs or close this one &mdash; the review keeps running,
+        and the redline will be ready at this page&rsquo;s address when it&rsquo;s done.</p>
+
+      <div class="actions" id="stopped-actions" hidden>
+        <button type="button" id="try-again" class="btn-primary">Try again</button>
+        <button type="button" id="stopped-restart" class="btn-secondary">Start over</button>
+      </div>
+    </section>
+
+    <!-- 3 · Redline ready ------------------------------------------------------ -->
+    <section id="view-done" class="view view-done" hidden>
+      <div class="topline only-narrow">
+        <span class="eyebrow">Review complete</span>
+        <span class="ref" id="done-name"></span>
+      </div>
+
+      <div class="page-head">
+        <div class="intro">
+          <h1 class="title title-done" id="done-title">Your redline is ready</h1>
+          <span class="ref" id="done-file"></span>
+        </div>
+        <a id="download-link" class="btn-primary" download>Download .docx <span class="kbd kbd-dark only-laptop">D</span></a>
+      </div>
+
+      <div class="rows only-narrow-rows" id="download-card" hidden>
+        <section class="row">
+          <div class="row-body">
+            <span class="row-label">Redlined contract</span>
+            <span class="ref" id="download-name"></span>
+            <span class="row-desc">Word document with tracked changes and margin comments.</span>
+          </div>
+          <a id="download-link-narrow" class="btn-primary" download>Download .docx</a>
+        </section>
+      </div>
+
+      <div class="rows only-narrow-rows" id="nothing-card" hidden>
+        <section class="row">
+          <div class="row-body">
+            <span class="row-label" id="nothing-label"></span>
+            <span class="row-desc" id="nothing-text"></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="stats-line">
+        <dl class="stats" id="stats"></dl>
+        <button type="button" class="btn-secondary btn-xs" id="trail-open" aria-haspopup="dialog" aria-controls="drawer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M10 5v14"/></svg>
+          How this ran <span class="kbd only-laptop">I</span>
+        </button>
+      </div>
+
+      <div class="note note-inline" id="not-checked" role="note" hidden>
+        <span id="not-checked-text"></span>
+        <button type="button" class="btn-link" id="rerun" hidden>Add a template and review again</button>
+      </div>
+
+      <!-- Laptop: filter tabs, list, detail. Every finding the analyst raised that
+           the reviewer should see - the ones in the Word file, and the ones that
+           could not be anchored, marked as such. -->
+      <div class="split only-laptop" id="split" hidden>
+        <div class="split-list">
+          <div class="tabs" id="sev-tabs" role="tablist" aria-label="Filter by severity"></div>
+          <ul class="finding-list" id="finding-list" aria-label="Findings"></ul>
+        </div>
+        <article class="detail" id="finding-detail" aria-live="polite"></article>
+      </div>
+      <div class="split-empty only-laptop" id="split-empty" hidden></div>
+
+      <!-- Narrow: the findings as cards, worst first. -->
+      <section id="findings" class="findings only-narrow" hidden>
+        <div class="findings-head">
+          <h2 class="row-label">Findings</h2>
+          <div class="sev-counts" id="sev-counts"></div>
+        </div>
+        <div id="findings-list"></div>
+        <p class="hint" id="findings-more" hidden></p>
+      </section>
+
+      <section id="unanchored" class="findings only-narrow" hidden>
+        <div class="findings-head">
+          <h2 class="row-label">Not in the Word file</h2>
+        </div>
+        <p class="row-desc findings-why" id="unanchored-count"></p>
+        <div id="unanchored-list"></div>
+      </section>
+
+      <div class="actions only-narrow">
+        <button type="button" id="again" class="btn-primary">Review another contract</button>
+      </div>
+    </section>
+
+    <!-- A review this server no longer holds, or no server at all ------------- -->
+    <section id="view-error" class="view" hidden>
+      <div class="topline only-narrow">
+        <span class="eyebrow" id="error-eyebrow">Review</span>
+      </div>
+      <div class="intro">
+        <h1 class="title" id="error-title">Something went wrong</h1>
+      </div>
+      <div class="rows">
+        <section class="row">
+          <div class="row-body">
+            <span class="row-label" id="error-label">Redlined contract</span>
+            <p class="problem" id="error-message"></p>
+          </div>
+          <button type="button" id="error-restart" class="btn-primary">Review again</button>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- "How this ran": a drawer on laptop, a full-screen sheet on narrow. -->
+<div class="drawer-root" id="drawer-root" hidden>
+  <div class="clerk-scrim" id="drawer-scrim"></div>
+  <aside class="clerk-drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div class="drawer-title-block">
+        <h2 class="drawer-title" id="drawer-title">How this ran</h2>
+        <span class="helper" id="drawer-summary"></span>
+      </div>
+      <button type="button" class="btn-secondary btn-xs" id="drawer-close" aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="kbd">Esc</span>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <table class="grid"><caption>Stages</caption><tbody id="trail-stages"></tbody></table>
+      <table class="grid"><caption>Findings</caption><tbody id="trail-counts"></tbody></table>
+      <table class="grid" id="trail-tokens-wrap" hidden><caption>Tokens</caption><tbody id="trail-tokens"></tbody></table>
+      <a id="report-link" class="btn-link">Full report (JSON)</a>
+    </div>
+  </aside>
+</div>
+
+<div class="drop-overlay" id="drop-overlay" hidden aria-hidden="true">
+  <div class="drop-box">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <strong>Drop to add</strong>
+    <span>Files named &ldquo;template&rdquo; or &ldquo;checklist&rdquo; go to those rows; anything else is the contract.</span>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
