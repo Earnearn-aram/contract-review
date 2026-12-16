@@ -3,6 +3,7 @@ from pathlib import Path
 
 import typer
 
+from contract_review.logs import quiet_library_logs
 from contract_review.prompts.loader import list_contract_types, list_playbooks
 
 app = typer.Typer(help="Clerk AI Lab contract review CLI")
@@ -54,6 +55,7 @@ def review(
             err=True,
         )
 
+    quiet_library_logs()
     report = run_review(
         contract_type=contract_type.value,
         template_path=template,

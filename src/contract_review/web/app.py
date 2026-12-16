@@ -25,6 +25,7 @@ from fastapi import FastAPI, File, Form, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
 from contract_review.config import Settings, get_settings
+from contract_review.logs import quiet_library_logs
 from contract_review.prompts.loader import list_contract_types, list_playbooks
 from contract_review.web.jobs import Busy, JobManager
 from contract_review.web.uploads import (
@@ -283,6 +284,9 @@ def _safe_next(target: str | None) -> str:
 
 
 def create_app(manager: JobManager | None = None) -> FastAPI:
+    # Adeu's debug lines would otherwise flood the server log on every review.
+    quiet_library_logs()
+
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # `get_settings` is lru_cached and raises lazily, so without this a

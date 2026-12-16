@@ -164,3 +164,35 @@ def test_out_path_is_forwarded_verbatim(contract, tmp_path, fake_run):
 
     assert result.exit_code == 0, result.output
     assert fake_run["output_path"] == out
+
+
+def test_library_logging_never_reaches_stdout(contract, monkeypatch):
+    """`contract-review ... > report.json` must produce valid JSON. Adeu logs
+    through structlog, whose default is every debug line on stdout - so reading
+    a real document mid-run used to interleave log lines with the report."""
+    from pathlib import Path
+
+    from contract_review.pipeline import review as review_module
+    from contract_review.tools.docx_context import extract_clean_text
+
+    sample = Path(__file__).resolve().parents[1] / "data" / "mock_nda_filled.docx"
+
+    def _reads_a_real_document(**kwargs):
+        extract_clean_text(sample)  # the Adeu call that logs
+        return ReviewReport(
+            contract_type=kwargs["contract_type"],
+            playbook=None,
+            contract_path=str(kwargs["contract_path"]),
+            output_docx_path=str(kwargs["output_path"]),
+            summary=build_summary([], []),
+            findings=[],
+            outcomes=[],
+        )
+
+    monkeypatch.setattr(review_module, "run_review", _reads_a_real_document)
+
+    result = runner.invoke(cli.app, ["--contract", str(contract), "--contract-type", "nda"])
+
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.stdout)["contract_type"] == "nda"
+    assert "CommentsManager" not in result.stdout
